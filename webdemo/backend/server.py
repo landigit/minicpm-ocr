@@ -810,6 +810,8 @@ async def _startup():
     RUNNER = Runner()
     if os.environ.get("OCR_PAGE_ROLE") == "worker":
         import page_fleet
+import utils.transport
+import utils.session
         threading.Thread(target=page_fleet.advertise, args=(PORT,), name="page-advertise", daemon=True).start()
     OCR_SVC = OcrService(vllm_url=VLLM_URL, model_name=SERVED_MODEL)
     print(
