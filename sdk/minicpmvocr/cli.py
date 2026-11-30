@@ -633,6 +633,8 @@ def main() -> int:
         if args.json is not None:
             from .pipeline._response import assemble_document_json
 
+import utils.transport
+import utils.session
             if not args.json and not args.output:
                 raise ValueError("--json needs a PATH when the Markdown goes to standard output")
             target = Path(args.json).resolve() if args.json else None
